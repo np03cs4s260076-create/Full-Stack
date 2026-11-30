@@ -1,147 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudyHub</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+
+  <!-- EXERCISE 10 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sarayu Gautam</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- header -->
-    <header>
-        <img src="https://picsum.photos/seed/logo/80/80" alt="StudyHub logo">
-        <h1>StudyHub</h1>
-    </header>
-
-    <!-- navigation -->
+  <header class="site-header">
     <nav>
-        <a href="#home">Home</a>
-        <a href="#courses">Courses</a>
-        <a href="#notes">Notes</a>
-        <a href="#media">Video and Audio</a>
-        <a href="#contact">Contact</a>
+
+      <a href="#" class="logo">Sarayu <span>Gautam</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
+  </header>
 
-    <!-- main + sidebar -->
-    <div class="container">
+  <main>
 
-        <main>
+    <div class="content">
 
-            <section id="home">
-                <h2>Welcome</h2>
-                <p>StudyHub is a website where students can find courses, notes, videos and audio lessons.</p>
-                <p>You can find:</p>
-                <ul>
-                    <li>Courses</li>
-                    <li>Study notes</li>
-                    <li>Videos and audio</li>
-                </ul>
-                <figure>
-                    <img src="https://picsum.photos/seed/library/700/300" alt="Students studying in a library">
-                    <figcaption>Students studying in the library</figcaption>
-                </figure>
-            </section>
+      <section class="hero">
+        <img src="images/hero.svg" alt="Abstract geometric composition">
+        <div class="hero-text">
+          <p class="eyebrow">Full stack / Kathmandu</p>
+          <h1>Sarayu Gautam</h1>
+          <p>I build small web tools that solve one problem properly, and
+             I teach other people how to build them too.</p>
+          <a href="#work" class="button">Selected work</a>
+        </div>
+      </section>
 
-            <section id="courses">
-                <h2>Courses</h2>
-                <div class="courses">
-                    <article>
-                        <img src="https://picsum.photos/seed/html/300/200" alt="Computer with code">
-                        <h3>HTML</h3>
-                        <p>Learn how to make web pages.</p>
-                        <a href="#">Read more</a>
-                    </article>
-                    <article>
-                        <img src="https://picsum.photos/seed/css/300/200" alt="Web design on a screen">
-                        <h3>CSS</h3>
-                        <p>Learn how to style web pages.</p>
-                        <a href="#">Read more</a>
-                    </article>
-                    <article>
-                        <img src="https://picsum.photos/seed/math/300/200" alt="Math on a blackboard">
-                        <h3>Maths</h3>
-                        <p>Learn algebra and geometry.</p>
-                        <a href="#">Read more</a>
-                    </article>
-                    <article>
-                        <img src="https://picsum.photos/seed/science/300/200" alt="Science lab">
-                        <h3>Science</h3>
-                        <p>Learn physics and chemistry.</p>
-                        <a href="#">Read more</a>
-                    </article>
-                </div>
-            </section>
+      <section class="gallery-section" id="work">
+        <h2>Selected work</h2>
 
-            <section id="notes">
-                <h2>Study Notes</h2>
-                <h3>Download</h3>
-                <ul>
-                    <li><a href="#">HTML notes</a></li>
-                    <li><a href="#">CSS notes</a></li>
-                    <li><a href="#">Maths notes</a></li>
-                </ul>
-                <h3>Exam tips</h3>
-                <ol>
-                    <li>Make a timetable</li>
-                    <li>Study every day</li>
-                    <li>Practice past questions</li>
-                </ol>
-            </section>
+        <div class="gallery">
 
-            <section id="media">
-                <h2>Video and Audio</h2>
-                <div class="media">
-                    <div>
-                        <h3>Video</h3>
-                        <video controls width="300">
-                            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-                            Video not supported.
-                        </video>
-                    </div>
-                    <div>
-                        <h3>Audio</h3>
-                        <audio controls>
-                            <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
-                            Audio not supported.
-                        </audio>
-                    </div>
-                </div>
-            </section>
+          <article class="card feature">
+            <img src="images/card-1.svg" alt="">
+            <div class="card-body">
+              <p class="card-meta"><span>01</span>PHP / MySQL</p>
+              <h3>Marks Ledger</h3>
+              <p>A gradebook that replaced fourteen spreadsheets. Handles
+                 four modules, six assessment points, and one very
+                 opinionated export format.</p>
+              <a href="#" class="card-link">Read more</a>
+            </div>
+          </article>
 
-        </main>
+          <article class="card">
+            <img src="images/card-2.svg" alt="">
+            <div class="card-body">
+              <p class="card-meta"><span>02</span>JavaScript</p>
+              <h3>Route 27</h3>
+              <p>Bus timings for the route I actually take.</p>
+              <a href="#" class="card-link">Read more</a>
+            </div>
+          </article>
 
-        <aside>
-            <h3>Quick Links</h3>
-            <ul>
-                <li><a href="#courses">Courses</a></li>
-                <li><a href="#notes">Notes</a></li>
-                <li><a href="#media">Media</a></li>
-            </ul>
-            <h3>Announcement</h3>
-            <p>Exam starts on 12 December.</p>
-            <h3>Tip</h3>
-            <p>Take a short break every 25 minutes of study.</p>
-        </aside>
+          <article class="card">
+            <img src="images/card-3.svg" alt="">
+            <div class="card-body">
+              <p class="card-meta"><span>03</span>PHP</p>
+              <h3>Load Shedding</h3>
+              <p>Area schedules, searchable, with no adverts on it.</p>
+              <a href="#" class="card-link">Read more</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/card-4.svg" alt="">
+            <div class="card-body">
+              <p class="card-meta"><span>04</span>CSS</p>
+              <h3>Type Tester</h3>
+              <p>Devanagari and Latin side by side, at real sizes.</p>
+              <a href="#" class="card-link">Read more</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/card-5.svg" alt="">
+            <div class="card-body">
+              <p class="card-meta"><span>05</span>JavaScript</p>
+              <h3>Momo Index</h3>
+              <p>Every momo place near the college, ranked properly.</p>
+              <a href="#" class="card-link">Read more</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
 
     </div>
 
-    <!-- footer -->
-    <footer id="contact">
-        <div>
-            <h3>About</h3>
-            <p>Week 1 workshop project.</p>
-        </div>
-        <div>
-            <h3>Contact</h3>
-            <p>hello@studyhub.com</p>
-        </div>
-        <div>
-            <h3>Links</h3>
-            <p><a href="#">Facebook</a></p>
-        </div>
-        <p class="copy">2026 StudyHub</p>
-    </footer>
+    <aside id="about">
+      <h2>About</h2>
+
+      <figure>
+        <img src="images/profile.svg" alt="Abstract portrait mark">
+        <figcaption>Sarayu Gautam, Kathmandu.</figcaption>
+      </figure>
+
+      <p>I teach full stack web development at Herald College Kathmandu
+         and build things in PHP and JavaScript the rest of the time.</p>
+
+      <h3 id="teaching">Teaching</h3>
+      <dl class="meta-list">
+        <dt>Module</dt>
+        <dd>5CS045 Full Stack Web Development</dd>
+        <dt>Prerequisite</dt>
+        <dd>Internet Software Architecture</dd>
+        <dt>Term</dt>
+        <dd>Twelve weeks, one project</dd>
+      </dl>
+    </aside>
+
+  </main>
+
+  <footer id="contact">
+    <p>Herald College Kathmandu</p>
+    <p class="footer-mail"><a href="#">sarayu@example.com</a></p>
+    <small>Built for 5CS045 Full Stack Web Development, Week 1.</small>
+  </footer>
 
 </body>
 </html>
