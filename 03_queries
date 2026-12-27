@@ -1,0 +1,63 @@
+-- 1. INNER JOIN: shows only courses that have matching resources
+SELECT 
+    c.title AS course_title,
+    l.level_name,
+    r.resource_title,
+    r.resource_type
+FROM courses c
+INNER JOIN levels l ON c.level_id = l.level_id
+INNER JOIN resources r ON c.course_id = r.course_id;
+
+-- 2. LEFT JOIN: shows ALL courses, including 'Advanced PHP' with NULL resources
+SELECT 
+    c.title AS course_title,
+    r.resource_title,
+    r.resource_type
+FROM courses c
+LEFT JOIN resources r ON c.course_id = r.course_id;
+
+-- 3. Create & test a View
+CREATE VIEW course_resources_view AS
+SELECT 
+    c.title AS course_title,
+    l.level_name,
+    c.duration_weeks,
+    r.resource_title,
+    r.resource_type
+FROM courses c
+INNER JOIN levels l ON c.level_id = l.level_id
+INNER JOIN resources r ON c.course_id = r.course_id;
+
+SELECT * FROM course_resources_view;
+
+-- 4. Aggregation & GROUP BY: count resources per course
+SELECT 
+    c.title AS course_title,
+    COUNT(r.resource_id) AS resource_count
+FROM courses c
+LEFT JOIN resources r ON c.course_id = r.course_id
+GROUP BY c.course_id, c.title;
+
+-- Total study weeks per difficulty level
+SELECT 
+    l.level_name,
+    SUM(c.duration_weeks) AS total_weeks
+FROM levels l
+INNER JOIN courses c ON l.level_id = c.level_id
+GROUP BY l.level_id, l.level_name;
+
+-- 5. Common Table Expression (CTE): courses with 2 or more resources
+WITH ResourceCounts AS (
+    SELECT 
+        c.course_id,
+        c.title,
+        COUNT(r.resource_id) AS resource_count
+    FROM courses c
+    LEFT JOIN resources r ON c.course_id = r.course_id
+    GROUP BY c.course_id, c.title
+)
+SELECT 
+    title,
+    resource_count
+FROM ResourceCounts
+WHERE resource_count >= 2;

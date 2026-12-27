@@ -1,0 +1,57 @@
+-- Insert levels
+INSERT INTO levels (level_name) VALUES
+('Beginner'),
+('Intermediate'),
+('Advanced');
+
+-- Insert courses
+INSERT INTO courses (title, description, image, alt_text, link, link_text, duration_weeks, level_id) VALUES
+(
+    'Semantic HTML Guide',
+    'Learn why tags like header, nav, main, section, article, aside, and footer give structure and meaning to a webpage.',
+    'https://placehold.co/400x200/0f172a/ffffff?text=Semantic+HTML',
+    'Semantic HTML Guide banner',
+    'https://developer.mozilla.org/en-US/docs/Web/HTML/Element',
+    'Read MDN Reference',
+    2,
+    1
+),
+(
+    'Flexbox Basics',
+    'Use Flexbox for one-dimensional layouts like navigation bars and card rows.',
+    'https://placehold.co/400x200/2563eb/ffffff?text=CSS+Flexbox',
+    'CSS Flexbox Basics banner',
+    'https://flexboxfroggy.com/',
+    'Practice on Flexbox Froggy',
+    1,
+    1
+),
+(
+    'CSS Grid Basics',
+    'Use CSS Grid for two-dimensional layouts combining rows and columns together.',
+    'https://placehold.co/400x200/1e293b/ffffff?text=CSS+Grid',
+    'CSS Grid Basics banner',
+    'https://cssgridgarden.com/',
+    'Practice on Grid Garden',
+    3,
+    2
+),
+(
+    'Advanced PHP',
+    'Build dynamic server-side applications with arrays, functions, and modular files.',
+    'https://placehold.co/400x200/334155/ffffff?text=Advanced+PHP',
+    'Advanced PHP banner',
+    'https://www.php.net/manual/en/',
+    'Read PHP Manual',
+    2,
+    3
+);
+
+-- Insert resources (no resource added for course_id 4 to test LEFT JOIN)
+INSERT INTO resources (course_id, resource_title, resource_type, resource_url) VALUES
+(1, 'MDN HTML Elements Reference', 'Documentation', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element'),
+(1, 'W3Schools Semantic HTML', 'Guide', 'https://www.w3schools.com/html/html5_semantic_elements.asp'),
+(2, 'Flexbox Froggy', 'Interactive Game', 'https://flexboxfroggy.com/'),
+(2, 'CSS-Tricks Complete Guide to Flexbox', 'Guide', 'https://css-tricks.com/snippets/css/a-guide-to-flexbox/'),
+(3, 'Grid Garden', 'Interactive Game', 'https://cssgridgarden.com/'),
+(3, 'CSS-Tricks Complete Guide to Grid', 'Guide', 'https://css-tricks.com/snippets/css/complete-guide-grid/');

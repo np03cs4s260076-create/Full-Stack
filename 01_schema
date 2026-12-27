@@ -1,0 +1,29 @@
+-- 1. Levels table
+CREATE TABLE levels (
+    level_id INT AUTO_INCREMENT PRIMARY KEY,
+    level_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- 2. Courses table (matches Week 2 NextLevel Learning data)
+CREATE TABLE courses (
+    course_id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    image VARCHAR(255) NOT NULL,
+    alt_text VARCHAR(150) NOT NULL,
+    link VARCHAR(255) NOT NULL,
+    link_text VARCHAR(100) NOT NULL,
+    duration_weeks INT NOT NULL,
+    level_id INT NOT NULL,
+    FOREIGN KEY (level_id) REFERENCES levels(level_id)
+);
+
+-- 3. Resources table (linked to courses)
+CREATE TABLE resources (
+    resource_id INT AUTO_INCREMENT PRIMARY KEY,
+    course_id INT NOT NULL,
+    resource_title VARCHAR(120) NOT NULL,
+    resource_type VARCHAR(50) NOT NULL,
+    resource_url VARCHAR(255) NOT NULL,
+    FOREIGN KEY (course_id) REFERENCES courses(course_id)
+);
